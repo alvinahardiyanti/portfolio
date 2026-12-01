@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Alvina Hardiyanti</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#171717',
+            slateInk: '#404040',
+            mutedGray: '#737373',
+            softBorder: '#E5E5E5',
+            offWhite: '#FAFAFA',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle architectural grid background for Hero */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(128, 128, 128, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(128, 128, 128, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Floating Pill Navbar Active State */
+    .nav-link {
+      border: 1.5px solid transparent;
+    }
+    .nav-link[data-active="true"] {
+      border-color: #171717 !important;
+      color: #171717 !important;
+      font-weight: 600 !important;
+      background-color: rgba(23, 23, 23, 0.04) !important;
+    }
+    html.dark .nav-link[data-active="true"] {
+      border-color: #ffffff !important;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .nav-link[data-active="true"] .nav-dot {
+      opacity: 1 !important;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A3A3A3;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #404040;
+    }
+
+    /* Project filter transition */
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-white text-obsidian dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased transition-colors duration-300 selection:bg-obsidian selection:text-white dark:selection:bg-white dark:selection:text-obsidian">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-obsidian dark:bg-white text-white dark:text-obsidian text-sm font-medium px-4 py-3 rounded-lg shadow-xl border border-neutral-800 dark:border-neutral-200 transition-all duration-300">
+    <i class="fa-solid fa-circle-check text-neutral-300 dark:text-neutral-600"></i>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <!-- TOP FLOATING PILL NAVIGATION BAR -->
+  <header class="fixed top-5 left-0 right-0 z-50 px-4 sm:px-6 max-w-6xl mx-auto pointer-events-none">
+    <div class="flex items-center justify-between gap-2">
+      <!-- Left Brand Wordmark -->
+      <a href="#home" onclick="movePill('home')" class="pointer-events-auto text-base sm:text-lg font-bold tracking-tight text-neutral-900 dark:text-white shrink-0">
+        vina's portfolio<span class="text-neutral-400">.</span>
+      </a>
+
+      <!-- Center Floating Pill Navbar (Desktop) -->
+      <nav id="desktop-nav" class="pointer-events-auto hidden lg:flex items-center gap-0.5 bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-neutral-200 dark:border-neutral-800 px-2 py-1.5 rounded-full shadow-sm">
+        <a href="#home" data-nav="home" data-active="true" onclick="movePill('home')" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-all duration-150 flex items-center gap-1.5">
+          <span>Home</span>
+          <span class="nav-dot opacity-0 w-1.5 h-1.5 rounded-full bg-current transition-opacity"></span>
+        </a>
+        <a href="#about" data-nav="about" onclick="movePill('about')" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-all duration-150 flex items-center gap-1.5">
+          <span>About</span>
+          <span class="nav-dot opacity-0 w-1.5 h-1.5 rounded-full bg-current transition-opacity"></span>
+        </a>
+        <a href="#portfolio" data-nav="portfolio" onclick="movePill('portfolio')" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-all duration-150 flex items-center gap-1.5">
+          <span>Portfolio</span>
+          <span class="nav-dot opacity-0 w-1.5 h-1.5 rounded-full bg-current transition-opacity"></span>
+        </a>
+        <a href="#contact" data-nav="contact" onclick="movePill('contact')" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-all duration-150 flex items-center gap-1.5">
+          <span>Contact</span>
+          <span class="nav-dot opacity-0 w-1.5 h-1.5 rounded-full bg-current transition-opacity"></span>
+        </a>
+
+        <!-- Divider -->
+        <div class="h-4 w-px bg-neutral-200 dark:bg-neutral-700 mx-1"></div>
+
+        <!-- Theme Toggle Desktop -->
+        <button type="button" aria-label="Toggle Dark Mode" class="theme-toggle-btn p-2 rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <svg class="icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Right Quick Action Desktop -->
+      <a href="https://drive.google.com/file/d/1Nh3ZLVbzNvF9E3jKjXm1u4jr04FFlN9E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pointer-events-auto hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 text-white border border-neutral-900 hover:bg-transparent hover:text-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-neutral-900 dark:ring-1 dark:ring-white/30 dark:hover:bg-transparent dark:hover:text-white dark:hover:border-white transition-colors duration-150 shrink-0">
+        <span>Download CV</span>
+        <span>↗</span>
+      </a>
+
+      <!-- Mobile / Tablet Controls (Theme + Dropdown Button) -->
+      <div class="pointer-events-auto flex lg:hidden items-center gap-1 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border border-neutral-200 dark:border-neutral-800 p-1 rounded-full shadow-sm">
+        <button type="button" aria-label="Toggle Dark Mode" class="theme-toggle-btn p-2 rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <svg class="icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open Menu" class="p-2 rounded-full text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Dropdown Menu Panel -->
+    <div id="mobile-dropdown" class="pointer-events-auto hidden lg:hidden mt-3 ml-auto w-56 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border border-neutral-200 dark:border-neutral-800 p-2 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="#home" data-nav="home" class="mobile-nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">Home</a>
+        <a href="#about" data-nav="about" class="mobile-nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">About</a>
+        <a href="#portfolio" data-nav="portfolio" class="mobile-nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">Portfolio</a>
+        <a href="#contact" data-nav="contact" class="mobile-nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">Contact</a>
+        <div class="h-px bg-neutral-200 dark:bg-neutral-800 my-1"></div>
+        <a href="https://drive.google.com/file/d/1Nh3ZLVbzNvF9E3jKjXm1u4jr04FFlN9E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-center bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
+          Download CV ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="home" class="relative bg-grid-pattern border-b border-softBorder dark:border-neutral-800 overflow-hidden pt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 text-xs font-mono text-neutral-700 dark:text-neutral-300">
+            <span class="w-2 h-2 rounded-full bg-obsidian dark:bg-white"></span>
+            Open to IT, Finance &amp; Data Roles
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            <span class="text-obsidian dark:text-white">Hi, I'm </span>
+            <span class="text-neutral-400 dark:text-neutral-500">Alvina.</span>
+          </h1>
+
+          <p class="text-base sm:text-[17px] text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl">
+            I am a <strong class="text-obsidian dark:text-white font-semibold">Bachelor of Mathematics</strong> graduate with a strong interest in <strong class="text-obsidian dark:text-white font-semibold">programming, data, finance, and applied mathematics</strong>.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#portfolio" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-obsidian text-white dark:bg-white dark:text-obsidian rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition shadow-sm">
+              Explore Portfolio
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/alvinahardiyanti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-white dark:bg-neutral-900 text-obsidian dark:text-white border border-neutral-300 dark:border-neutral-700 rounded-lg hover:border-obsidian dark:hover:border-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition">
+              <i class="fa-brands fa-linkedin text-base"></i>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: 3 Stacked Highlight Cards -->
+        <div class="lg:col-span-6 space-y-3.5">
+          <!-- Card 1: GPA -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 flex items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">Cumulative GPA</div>
+              <div class="text-sm font-semibold text-obsidian dark:text-white mt-0.5">Applied Mathematics (4.00 Scale)</div>
+            </div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-obsidian dark:text-white shrink-0">3.65</div>
+          </div>
+
+          <!-- Card 2: Published Research with Full Article Title -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 flex items-start justify-between gap-4 shadow-sm">
+            <div class="space-y-1">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">Published Research &bull; INDOJAM</div>
+              <p class="text-xs sm:text-[13px] font-semibold text-obsidian dark:text-white leading-snug">
+                “Elliptic Curve Digital Signature Algorithm and Secure Hash Algorithm-256 for PIN-Based Transaction Authentication in Mobile Banking Applications”
+              </p>
+            </div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-obsidian dark:text-white shrink-0 pt-0.5">2026</div>
+          </div>
+
+          <!-- Card 3: Digital Literacy -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 flex items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">Digital Literacy</div>
+              <div class="text-sm font-semibold text-obsidian dark:text-white mt-0.5">IC3 GS6 Level 1 Certified</div>
+            </div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-obsidian dark:text-white shrink-0">894</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About & Education Timeline -->
+  <section id="about" class="py-20 sm:py-24 border-b border-softBorder dark:border-neutral-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Split Layout: About Me (Left) + Education Timeline (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-16 border-b border-softBorder dark:border-neutral-800">
+        
+        <!-- Left Column: About Me -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+          <span class="font-mono text-xs uppercase tracking-widest text-mutedGray">01 / About Me</span>
+          <h2 class="text-1xl sm:text-2xl font-extrabold tracking-tight text-obsidian dark:text-white leading-[1.15]">
+            Alvina Hardiyanti,
+          </h2>
+          <div class="space-y-4 text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p>
+              Combining a background in <strong class="font-semibold text-obsidian dark:text-white">Mathematics</strong> with a vocational foundation in <strong class="font-semibold text-obsidian dark:text-white">Accounting</strong>, I bring a methodical, high-accuracy mindset to problem-solving across <strong class="font-semibold text-obsidian dark:text-white">information technology, finance, and data</strong>.
+            </p>
+            <p>
+              My undergraduate research focused on developing a Python-based prototype for PIN-based mobile banking transaction authentication. Outside of research, I completed foundational training in <strong class="font-semibold text-obsidian dark:text-white">statistics, SQL, R, and Tableau</strong>, and gained practical experience in record-keeping, budgeting, and team coordination through an internship and student organization roles.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Education Timeline with Vertical Line & Markers -->
+        <div class="lg:col-span-7 lg:pt-11 relative border-l border-neutral-300 dark:border-neutral-800 ml-2 sm:ml-4 pl-6 sm:pl-10 space-y-10">
+
+          <!-- Education Item 01: UPI -->
+          <div class="relative group pb-10 border-b border-softBorder dark:border-neutral-800/80">
+            <!-- Timeline Node Dot -->
+            <span class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3 h-3 rounded-full bg-white dark:bg-neutral-950 border-2 border-obsidian dark:border-white transition-transform group-hover:scale-125"></span>
+            
+            <!-- Top Row: Period & Index Number -->
+            <div class="flex items-center justify-between font-mono text-xs text-mutedGray mb-3">
+              <span>2022 – 2026 &bull; GPA 3.65 / 4.00</span>
+              <span>01</span>
+            </div>
+
+            <!-- Institution & Degree -->
+            <div class="flex items-start gap-3.5 mb-3">
+              <div class="mt-1 text-neutral-500 dark:text-neutral-400 shrink-0">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-obsidian dark:text-white tracking-tight">
+                  Universitas Pendidikan Indonesia
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-300 mt-0.5">
+                  Bachelor of Mathematics (S1 Matematika)
+                </p>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pl-9 mb-3">
+              Focused on mathematical modeling, numerical methods, cryptography, and programming.
+            </p>
+
+            <!-- Location -->
+            <div class="flex items-center gap-1.5 text-xs font-mono text-mutedGray pl-9">
+              <i class="fa-solid fa-location-dot text-[11px]"></i>
+              <span>Bandung, Indonesia</span>
+            </div>
+          </div>
+
+          <!-- Education Item 02: SMKN 1 Bekasi -->
+          <div class="relative group">
+            <!-- Timeline Node Dot -->
+            <span class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3 h-3 rounded-full bg-white dark:bg-neutral-950 border-2 border-neutral-400 dark:border-neutral-600 group-hover:border-obsidian dark:group-hover:border-white transition-colors"></span>
+            
+            <!-- Top Row: Period & Index Number -->
+            <div class="flex items-center justify-between font-mono text-xs text-mutedGray mb-3">
+              <span>2019 – 2022 &bull; Avg. 91.37 (2nd Best Graduate)</span>
+              <span>02</span>
+            </div>
+
+            <!-- Institution & Major -->
+            <div class="flex items-start gap-3.5 mb-3">
+              <div class="mt-1 text-neutral-500 dark:text-neutral-400 shrink-0">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-obsidian dark:text-white tracking-tight">
+                  SMK Negeri 1 Kota Bekasi
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-300 mt-0.5">
+                  Accounting and Financial Institutions (Akuntansi &amp; Keuangan Lembaga)
+                </p>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pl-9 mb-3">
+              Built a strong discipline in financial bookkeeping, ledger accuracy, spreadsheet reporting, and administrative document workflows.
+            </p>
+
+            <!-- Location -->
+            <div class="flex items-center gap-1.5 text-xs font-mono text-mutedGray pl-9">
+              <i class="fa-solid fa-location-dot text-[11px]"></i>
+              <span>Bekasi, Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- 3. Portfolio Showcase (4 Tabs: Projects, Certificates, Achievements, Tech Stack) -->
+  <section id="portfolio" class="py-20 sm:py-24 border-b border-softBorder dark:border-neutral-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="font-mono text-xs uppercase tracking-widest text-mutedGray">02 / Selected Works</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-obsidian dark:text-white">
+          Portfolio Showcase
+        </h2>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400">
+          Curated projects, verified certifications, academic milestones, and technical tools.
+        </p>
+      </div>
+
+      <!-- Segmented Pill Tab Switcher (Seperti Referensi) -->
+      <div class="flex justify-center mb-12">
+        <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-softBorder dark:border-neutral-800">
+          <button type="button" onclick="switchPortfolioTab('projects')" id="tab-btn-projects"
+            class="portfolio-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition bg-obsidian text-white dark:bg-white dark:text-obsidian shadow-sm">
+            <i class="fa-solid fa-code text-xs"></i>
+            Projects
+          </button>
+          <button type="button" onclick="switchPortfolioTab('certificates')" id="tab-btn-certificates"
+            class="portfolio-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-neutral-600 dark:text-neutral-400 hover:text-obsidian dark:hover:text-white">
+            <i class="fa-solid fa-certificate text-xs"></i>
+            Certificates
+          </button>
+          <button type="button" onclick="switchPortfolioTab('achievements')" id="tab-btn-achievements"
+            class="portfolio-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-neutral-600 dark:text-neutral-400 hover:text-obsidian dark:hover:text-white">
+            <i class="fa-solid fa-trophy text-xs"></i>
+            Achievements
+          </button>
+          <button type="button" onclick="switchPortfolioTab('skills')" id="tab-btn-skills"
+            class="portfolio-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-neutral-600 dark:text-neutral-400 hover:text-obsidian dark:hover:text-white">
+            <i class="fa-solid fa-screwdriver-wrench text-xs"></i>
+            Skills
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PROJECTS -->
+      <div id="panel-projects" class="portfolio-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Project 1 Card: Undergraduate Thesis -->
+        <article onclick="openProjectModal('thesis')"
+          class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl overflow-hidden hover:border-obsidian dark:hover:border-white transition-all duration-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Card Thumbnail Preview -->
+            <div class="relative h-52 bg-neutral-100 dark:bg-neutral-950 border-b border-softBorder dark:border-neutral-800 overflow-hidden flex items-center justify-center p-4">
+              <img src="assets/thumbnail.png" alt="Mobile Banking PIN Transaction Authentication Preview"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-auto object-contain rounded-lg shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
+              <!-- Fallback jika gambar belum ditaruh di folder assets -->
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-shield-halved text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/thumbnail.png</div>
+              </div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 text-obsidian dark:text-neutral-200">
+                Python &bull; Security
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-2.5">
+              <h3 class="text-lg font-bold text-obsidian dark:text-white group-hover:underline underline-offset-4 leading-snug">
+                Mobile Banking PIN Transaction Authentication
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                A Python desktop prototype implementing PBKDF2, SHA-256, and ECDSA to secure PIN-based mobile banking transaction authentication.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-6 py-4 border-t border-softBorder dark:border-neutral-800/80 flex items-center justify-center text-xs font-mono text-mutedGray">
+            <span class="inline-flex items-center gap-1.5 text-obsidian dark:text-white font-medium">
+              View Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+        </article>
+        
+        <!-- Project 2 Card: RSA Cryptography & Excel Validation -->
+        <article onclick="openProjectModal('rsa')"
+          class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl overflow-hidden hover:border-obsidian dark:hover:border-white transition-all duration-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Card Thumbnail Preview -->
+            <div class="relative h-52 bg-neutral-100 dark:bg-neutral-950 border-b border-softBorder dark:border-neutral-800 overflow-hidden flex items-center justify-center p-4">
+              <img src="assets/rsa-thumbnail.png" alt="RSA Cryptosystem & Excel Validation Preview"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-full object-cover object-left-top rounded-lg shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-key text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/rsa-thumbnail.png</div>
+              </div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 text-obsidian dark:text-neutral-200">
+                Python &bull; Excel
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-2.5">
+              <h3 class="text-lg font-bold text-obsidian dark:text-white group-hover:underline underline-offset-4 leading-snug">
+                Rivest Shamir Adleman App &amp; Excel Validation
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                An interactive Python desktop application for RSA key generation, encryption, and decryption, paired with a step-by-step Microsoft Excel mathematical validation model.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer (Centered) -->
+          <div class="px-6 py-4 border-t border-softBorder dark:border-neutral-800/80 flex items-center justify-center text-xs font-mono text-mutedGray">
+            <span class="inline-flex items-center gap-1.5 text-obsidian dark:text-white font-medium">
+              View Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 3 Card: Machine Learning Classification -->
+        <article onclick="openProjectModal('ml')"
+          class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl overflow-hidden hover:border-obsidian dark:hover:border-white transition-all duration-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Card Thumbnail Preview -->
+            <div class="relative h-52 bg-neutral-100 dark:bg-neutral-950 border-b border-softBorder dark:border-neutral-800 overflow-hidden flex items-center justify-center p-4">
+              <img src="assets/ml-thumbnail.png" alt="Barbell Lift Quality Classification Preview"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-full object-contain rounded-lg shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-chart-line text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/ml-thumbnail.png</div>
+              </div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 text-obsidian dark:text-neutral-200">
+                R &bull; Machine Learning
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-2.5">
+              <h3 class="text-lg font-bold text-obsidian dark:text-white group-hover:underline underline-offset-4 leading-snug">
+                Barbell Lift Quality Classification
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                Supervised machine learning pipeline in R using accelerometer sensor data to classify five execution styles of barbell lifts and evaluate out-of-sample accuracy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer (Centered) -->
+          <div class="px-6 py-4 border-t border-softBorder dark:border-neutral-800/80 flex items-center justify-center text-xs font-mono text-mutedGray">
+            <span class="inline-flex items-center gap-1.5 text-obsidian dark:text-white font-medium">
+              View Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 4 Card: Interactive Educational Game (Scratch) -->
+        <article onclick="openProjectModal('scratch')"
+          class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl overflow-hidden hover:border-obsidian dark:hover:border-white transition-all duration-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Card Thumbnail Preview -->
+            <div class="relative h-52 bg-neutral-100 dark:bg-neutral-950 border-b border-softBorder dark:border-neutral-800 overflow-hidden flex items-center justify-center p-4">
+              <img src="assets/scratch-play.png" alt="Interactive Educational Game in Scratch Preview"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-full object-contain rounded-lg shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-gamepad text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/scratch-play.png</div>
+              </div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 text-obsidian dark:text-neutral-200">
+                Scratch &bull; EdTech
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-2.5">
+              <h3 class="text-lg font-bold text-obsidian dark:text-white group-hover:underline underline-offset-4 leading-snug">
+                Interactive Educational Mini-Game
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                A block-coded educational mini-game built in Scratch featuring interactive quiz mechanics, score tracking, sprite animations, and instant feedback states.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer (Centered) -->
+          <div class="px-6 py-4 border-t border-softBorder dark:border-neutral-800/80 flex items-center justify-center text-xs font-mono text-mutedGray">
+            <span class="inline-flex items-center gap-1.5 text-obsidian dark:text-white font-medium">
+              View Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 5 Card: Sponsorship & Event Financial Accountability Report (LPJ) -->
+        <article onclick="openProjectModal('lpj')"
+          class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl overflow-hidden hover:border-obsidian dark:hover:border-white transition-all duration-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Card Thumbnail Preview -->
+            <div class="relative h-52 bg-neutral-100 dark:bg-neutral-950 border-b border-softBorder dark:border-neutral-800 overflow-hidden flex items-center justify-center p-4">
+              <img src="assets/lpj-cover.png" alt="P2M BEM Kema FPMIPA UPI Accountability Report Preview"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-full object-contain rounded-lg shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-file-invoice-dollar text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/lpj-cover.png</div>
+              </div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 text-obsidian dark:text-neutral-200">
+                Finance &bull; Accountability
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-2.5">
+              <h3 class="text-lg font-bold text-obsidian dark:text-white group-hover:underline underline-offset-4 leading-snug">
+                Sponsorship &amp; Financial Accountability Report (LPJ)
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                Compiled the official financial accountability report and sponsorship budget reconciliation as Sponsorship Division Coordinator for the P2M community outreach program at BEM Kema FPMIPA UPI.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer (Centered) -->
+          <div class="px-6 py-4 border-t border-softBorder dark:border-neutral-800/80 flex items-center justify-center text-xs font-mono text-mutedGray">
+            <span class="inline-flex items-center gap-1.5 text-obsidian dark:text-white font-medium">
+              View Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- TAB PANEL 2: CERTIFICATES -->
+      <div id="panel-certificates" class="portfolio-panel hidden space-y-8">
+        
+        <!-- Grid 6 Sertifikat Pilihan (Klik untuk Pop-Up Lightbox) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Cert 1: Certiport IC3 -->
+          <article onclick="openCertModal('assets/cert-ic3.png', 'IC3 Digital Literacy GS6 Level 1', 'Certiport • Score: 894 (September 2024)')"
+            class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-3.5 hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="relative aspect-[4/3] bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl overflow-hidden flex items-center justify-center p-2">
+              <img src="assets/cert-ic3.png" alt="IC3 Digital Literacy GS6 Level 1"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-certificate text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/cert-ic3.png</div>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 flex items-center justify-center text-obsidian dark:text-white opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <div class="px-1">
+              <h3 class="text-sm font-bold text-obsidian dark:text-white leading-snug">IC3 Digital Literacy GS6 Level 1</h3>
+              <p class="font-mono text-[11px] text-mutedGray mt-0.5">Certiport &bull; Sep 2024 (Score: 894)</p>
+            </div>
+          </article>
+
+          <!-- Cert 2: Universitas Brawijaya Short Course -->
+          <article onclick="openCertModal('assets/cert-ub.png', 'Online Short Course in Statistics & Data Science (12 SKS)', 'Department of Statistics, FMIPA Universitas Brawijaya (Jul – Aug 2024)')"
+            class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-3.5 hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="relative aspect-[4/3] bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl overflow-hidden flex items-center justify-center p-2">
+              <img src="assets/cert-ub.png" alt="Statistics & Data Science Short Course UB"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-certificate text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/cert-ub.png</div>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 flex items-center justify-center text-obsidian dark:text-white opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <div class="px-1">
+              <h3 class="text-sm font-bold text-obsidian dark:text-white leading-snug">Statistics &amp; Data Science (12 SKS)</h3>
+              <p class="font-mono text-[11px] text-mutedGray mt-0.5">FMIPA Universitas Brawijaya &bull; 2024</p>
+            </div>
+          </article>
+
+          <!-- Cert 3: Practical Machine Learning (JHU) -->
+          <article onclick="openCertModal('assets/cert-pml.png', 'Practical Machine Learning', 'Johns Hopkins University • Coursera')"
+            class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-3.5 hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="relative aspect-[4/3] bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl overflow-hidden flex items-center justify-center p-2">
+              <img src="assets/cert-pml.png" alt="Practical Machine Learning Certificate"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-certificate text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/cert-pml.png</div>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 flex items-center justify-center text-obsidian dark:text-white opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <div class="px-1">
+              <h3 class="text-sm font-bold text-obsidian dark:text-white leading-snug">Practical Machine Learning</h3>
+              <p class="font-mono text-[11px] text-mutedGray mt-0.5">Johns Hopkins University &bull; Coursera</p>
+            </div>
+          </article>
+
+          <!-- Cert 4: R Programming (JHU) -->
+          <article onclick="openCertModal('assets/cert-r.png', 'R Programming', 'Johns Hopkins University • Coursera')"
+            class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-3.5 hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="relative aspect-[4/3] bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl overflow-hidden flex items-center justify-center p-2">
+              <img src="assets/cert-r.png" alt="R Programming Certificate"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-certificate text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/cert-r.png</div>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 flex items-center justify-center text-obsidian dark:text-white opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <div class="px-1">
+              <h3 class="text-sm font-bold text-obsidian dark:text-white leading-snug">R Programming</h3>
+              <p class="font-mono text-[11px] text-mutedGray mt-0.5">Johns Hopkins University &bull; Coursera</p>
+            </div>
+          </article>
+
+          <!-- Cert 5: SQL for Data Science (UC Davis) -->
+          <article onclick="openCertModal('assets/cert-sql.png', 'SQL for Data Science', 'University of California, Davis • Coursera')"
+            class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-3.5 hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="relative aspect-[4/3] bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl overflow-hidden flex items-center justify-center p-2">
+              <img src="assets/cert-sql.png" alt="SQL for Data Science Certificate"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-certificate text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/cert-sql.png</div>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 flex items-center justify-center text-obsidian dark:text-white opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <div class="px-1">
+              <h3 class="text-sm font-bold text-obsidian dark:text-white leading-snug">SQL for Data Science</h3>
+              <p class="font-mono text-[11px] text-mutedGray mt-0.5">UC Davis &bull; Coursera</p>
+            </div>
+          </article>
+
+          <!-- Cert 6: Introduction to Tableau -->
+          <article onclick="openCertModal('assets/cert-tableau.png', 'Introduction to Tableau', 'Tableau • Coursera')"
+            class="group cursor-pointer bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-3.5 hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="relative aspect-[4/3] bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl overflow-hidden flex items-center justify-center p-2">
+              <img src="assets/cert-tableau.png" alt="Introduction to Tableau Certificate"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="hidden text-center font-mono text-xs text-mutedGray space-y-1">
+                <i class="fa-solid fa-certificate text-2xl text-obsidian dark:text-white"></i>
+                <div>assets/cert-tableau.png</div>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/90 dark:bg-neutral-900/90 border border-softBorder dark:border-neutral-700 flex items-center justify-center text-obsidian dark:text-white opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <div class="px-1">
+              <h3 class="text-sm font-bold text-obsidian dark:text-white leading-snug">Introduction to Tableau</h3>
+              <p class="font-mono text-[11px] text-mutedGray mt-0.5">Tableau &bull; Coursera</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Keterangan Ringkas Sertifikat Lainnya + Tombol Google Drive -->
+        <div class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">
+              Additional Microcredentials
+            </div>
+            <h4 class="text-base font-bold text-obsidian dark:text-white">
+              +36 Other Completed Coursera Microcredentials (40 Courses Total)
+            </h4>
+            <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Including <em>Tools for Data Science</em> (IBM), <em>Entrepreneurship / Kewirausahaan</em> (The Chinese University of Hong Kong), data visualization, and foundational programming modules.
+            </p>
+          </div>
+          <!-- Ganti # dengan link folder Google Drive kumpulan sertifikatmu -->
+          <a href="https://drive.google.com/drive/folders/1qGaOhC2fNdO_PGVx0r0z9ffUedz43KFw?usp=drive_link" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-medium whitespace-nowrap bg-white dark:bg-neutral-950 text-obsidian dark:text-white border border-softBorder dark:border-neutral-700 rounded-lg hover:border-obsidian dark:hover:border-white transition shrink-0">
+            <i class="fa-brands fa-google-drive"></i>
+            View All Certificates
+          </a>
+        </div>
+
+      </div>
+
+      <!-- TAB PANEL 3: ACHIEVEMENTS -->
+      <div id="panel-achievements" class="portfolio-panel hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Achievement 1: Peer-Reviewed Publication (INDOJAM) -->
+          <article class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-6 flex flex-col justify-between hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs text-mutedGray">
+                <span class="uppercase tracking-wider">Peer-Reviewed Publication</span>
+                <span>2026</span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-bold text-obsidian dark:text-white leading-snug">
+                Indonesian Journal of Applied Mathematics (INDOJAM)
+              </h3>
+
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Published first-author research article titled <em>&ldquo;Elliptic Curve Digital Signature Algorithm and Secure Hash Algorithm-256 for PIN-Based Transaction Authentication in Mobile Banking Applications&rdquo;</em>.
+              </p>
+            </div>
+
+            <div class="pt-5 mt-5">
+              <!-- Ganti # dengan link artikel INDOJAM milikmu -->
+              <a href="https://doi.org/10.35472/indojam.v6i2.2992" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 font-mono text-xs font-medium text-obsidian dark:text-white hover:underline underline-offset-4">
+                Read Published Article <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Achievement 2: 2nd Best Overall Graduate in Cohort (SMK Negeri 1 Kota Bekasi) -->
+          <article class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl p-6 flex flex-col justify-between hover:border-obsidian dark:hover:border-white transition-all duration-200 shadow-sm">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs text-mutedGray">
+                <span class="uppercase tracking-wider">Academic Excellence</span>
+                <span>2022</span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-bold text-obsidian dark:text-white leading-snug">
+                2nd Highest Overall GPA in Cohort
+              </h3>
+
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Ranked 2nd overall across the entire Grade XII graduating cohort at SMK Negeri 1 Kota Bekasi (Academic Year 2021&ndash;2022) with a final average score of 91.37.
+              </p>
+            </div>
+
+            <div class="pt-5 mt-5">
+              <button type="button"
+                onclick="openCertModal('assets/award-rank2.png', '2nd Highest Overall Grade Average in Cohort (Score: 91.37)', 'SMK Negeri 1 Kota Bekasi • Class of 2022')"
+                class="inline-flex items-center gap-2 font-mono text-xs font-medium text-obsidian dark:text-white hover:underline underline-offset-4 cursor-pointer">
+                View Award Certificate <i class="fa-solid fa-expand text-[11px]"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+     
+      <!-- TAB PANEL 4: SKILLS (HORIZONTAL ROWS) -->
+      <div id="panel-skills" class="portfolio-panel hidden">
+        <div class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl divide-y divide-softBorder dark:divide-neutral-800 shadow-sm">
+
+          <!-- Baris 1: Technical Skills -->
+          <div class="p-6 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-8">
+            <div class="md:w-64 shrink-0 space-y-0.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">01 / Core</div>
+              <h3 class="text-base font-bold text-obsidian dark:text-white">Technical Skills</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 flex-1">
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Python</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">VS Code</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Microsoft Word</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Microsoft Excel</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Microsoft PowerPoint</span>
+            </div>
+          </div>
+
+          <!-- Baris 2: Working Knowledge / Familiar Tools -->
+          <div class="p-6 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-8">
+            <div class="md:w-64 shrink-0 space-y-0.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">02 / Foundational</div>
+              <h3 class="text-base font-bold text-obsidian dark:text-white">Working Knowledge</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 flex-1">
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">R</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">SQL</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Tableau</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Git / GitHub</span>
+            </div>
+          </div>
+
+          <!-- Baris 3: Soft Skills -->
+          <div class="p-6 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-8">
+            <div class="md:w-64 shrink-0 space-y-0.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-mutedGray">03 / Interpersonal</div>
+              <h3 class="text-base font-bold text-obsidian dark:text-white">Soft Skills</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 flex-1">
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Attention to Detail</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Problem Solving</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Teamwork</span>
+              <span class="px-3 py-1.5 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-lg text-obsidian dark:text-neutral-200">Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POP-UP MODAL: DETAIL PROYEK 1 (TESIS) -->
+  <div id="project-modal-thesis" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs">
+    <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+      
+      <!-- Top Bar: Label & Close Button -->
+      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-softBorder dark:border-neutral-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-mutedGray">
+            Project 01 &bull; Undergraduate Thesis Prototype
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-obsidian dark:text-white tracking-tight mt-1">
+            Mobile Banking PIN Transaction Authentication
+          </h3>
+        </div>
+        <button type="button" onclick="closeProjectModal('thesis')" aria-label="Close modal"
+          class="w-9 h-9 rounded-lg border border-softBorder dark:border-neutral-800 flex items-center justify-center text-neutral-500 hover:text-obsidian dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content: 2 Columns (Left: Description & Tech | Right: 2x2 Interface Gallery) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            <strong class="text-obsidian dark:text-white font-semibold">Mobile Banking PIN Transaction Authentication</strong> is a Python-based desktop prototype developed to simulate cryptographic security for PIN-based mobile banking transactions. The system derives cryptographic keys using <strong class="text-obsidian dark:text-white font-semibold">PBKDF2</strong> with a combined salt of the username and device ID, hashes transaction data via <strong class="text-obsidian dark:text-white font-semibold">SHA-256</strong>, and signs as well as verifies each transaction using the <strong class="text-obsidian dark:text-white font-semibold">Elliptic Curve Digital Signature Algorithm (ECDSA)</strong> to ensure data integrity and user authenticity.
+          </p>
+
+          <!-- Technologies Used -->
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-mutedGray">Technologies &amp; Methods</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Python</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">CustomTkinter</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">PBKDF2</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">SHA-256</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">ECDSA</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons inside Modal -->
+          <div class="pt-2 flex flex-wrap gap-3">
+            <!-- Ganti # dengan link GitHub atau Artikel Jurnal jika ingin ditampilkan -->
+            <a href="http://repository.upi.edu/id/eprint/159214" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3 py-2.5 text-xs font-mono font-medium bg-white dark:bg-neutral-950 text-obsidian dark:text-white border border-softBorder dark:border-neutral-700 rounded-lg hover:border-obsidian dark:hover:border-white transition">
+              <i class="fa-solid fa-book-open"></i>
+              Published Thesis
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: 2x2 Original Screenshot Grid (Tanpa Mengubah Gambar) -->
+        <div class="lg:col-span-7 bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl p-4">
+          <div class="grid grid-cols-2 gap-3.5">
+            
+            <!-- Screen 1 -->
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+              <img src="assets/thesis-login.png" alt="Login Account Screen" class="w-full h-52 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">01. Login Account</figcaption>
+            </figure>
+
+            <!-- Screen 2 -->
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+              <img src="assets/thesis-transfer.png" alt="Menu Transfer Screen" class="w-full h-52 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">02. Transfer Menu</figcaption>
+            </figure>
+
+            <!-- Screen 3 -->
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+              <img src="assets/thesis-pin.png" alt="Konfirmasi Transfer Screen" class="w-full h-52 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">03. Confirmation</figcaption>
+            </figure>
+
+            <!-- Screen 4 -->
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+              <img src="assets/thesis-result.png" alt="Masukkan PIN Screen" class="w-full h-52 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">04. Result</figcaption>
+            </figure>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<!-- POP-UP MODAL: DETAIL PROYEK 2 (RSA + EXCEL VALIDATION) -->
+  <div id="project-modal-rsa" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs">
+    <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+      
+      <!-- Top Bar -->
+      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-softBorder dark:border-neutral-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-mutedGray">
+            Project 02 &bull; Applied Cryptography &amp; Mathematical Modeling
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-obsidian dark:text-white tracking-tight mt-1">
+            RSA Cryptosystem App &amp; Excel Validation
+          </h3>
+        </div>
+        <button type="button" onclick="closeProjectModal('rsa')" aria-label="Close modal"
+          class="w-9 h-9 rounded-lg border border-softBorder dark:border-neutral-800 flex items-center justify-center text-neutral-500 hover:text-obsidian dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content: 2 Columns (Kiri: Teks & Tombol | Kanan: Gambar) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- KOLOM KIRI (5 kolom) -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            <strong class="text-obsidian dark:text-white font-semibold">RSA App &amp; Excel Validation</strong> combines a desktop cryptographic simulator built in <strong class="text-obsidian dark:text-white font-semibold">Python (CustomTkinter)</strong> with an independent manual verification spreadsheet in <strong class="text-obsidian dark:text-white font-semibold">Microsoft Excel</strong>. Users can generate public and private key pairs (e, d, n), encrypt plaintext messages, and decrypt ciphertexts while cross-checking every modular arithmetic step and ASCII character transformation directly in Excel.
+          </p>
+
+          <!-- Technologies Used -->
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-mutedGray">Technologies &amp; Methods</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Python</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">CustomTkinter</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Microsoft Excel</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">RSA Algorithm</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Number Theory</span>
+            </div>
+          </div>
+
+          <!-- Tombol Google Drive (Tepat di bawah Technologies & Methods) -->
+          <div class="pt-2">
+            <!-- Ganti # dengan link folder Google Drive RSA milikmu -->
+            <a href="https://drive.google.com/drive/folders/1LhFpeEhM48TLESXzF5R1OSySjmjp273E?usp=drive_link" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-medium bg-white dark:bg-neutral-950 text-obsidian dark:text-white border border-softBorder dark:border-neutral-700 rounded-lg hover:border-obsidian dark:hover:border-white transition">
+              <i class="fa-brands fa-google-drive"></i>
+              View App, Guide &amp; Excel
+            </a>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (7 kolom): Galeri Gambar -->
+        <div class="lg:col-span-7 bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl p-4 space-y-3.5">
+          
+          <!-- Grid 2x2 Aplikasi Python -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+              <img src="assets/rsa-enkrip.png" alt="RSA App Usage Guide" class="w-full h-36 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">01. Encryption</figcaption>
+            </figure>
+
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+              <img src="assets/rsa-dekrip.png" alt="RSA Key Generation" class="w-full h-36 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">02. Decryption</figcaption>
+            </figure>
+          </div>
+
+          <!-- Gambar Excel Validation -->
+          <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-2.5 text-center space-y-2">
+            <img src="assets/rsa-validation.png" alt="Excel RSA Calculation and ASCII Validation" class="w-full h-36 object-contain rounded">
+            <figcaption class="font-mono text-[11px] text-mutedGray">03. Microsoft Excel Validation</figcaption>
+          </figure>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL: DETAIL PROYEK 3 (MACHINE LEARNING) -->
+  <div id="project-modal-ml" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs">
+    <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+      
+      <!-- Top Bar -->
+      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-softBorder dark:border-neutral-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-mutedGray">
+            Project 03 &bull; Practical Machine Learning (R Markdown)
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-obsidian dark:text-white tracking-tight mt-1">
+            Barbell Lift Quality Classification
+          </h3>
+        </div>
+        <button type="button" onclick="closeProjectModal('ml')" aria-label="Close modal"
+          class="w-9 h-9 rounded-lg border border-softBorder dark:border-neutral-800 flex items-center justify-center text-neutral-500 hover:text-obsidian dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- KOLOM KIRI (5 kolom): Deskripsi, Tech & Tombol -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Built using the <strong class="text-obsidian dark:text-white font-semibold">Weight Lifting Exercise Dataset</strong> (19,622 samples across 52 accelerometer predictors), this project trains a <strong class="text-obsidian dark:text-white font-semibold">Random Forest</strong> classifier in <strong class="text-obsidian dark:text-white font-semibold">R</strong> to distinguish proper barbell lift execution (Class A) from four common form mistakes (Classes B&ndash;E).
+          </p>
+
+          <!-- Technologies & Libraries -->
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-mutedGray">Technologies &amp; Libraries</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">R</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">R Markdown</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">caret</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Random Forest</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">5-Fold CV</span>
+            </div>
+          </div>
+
+          <!-- Action Button: Link to GitHub HTML Report -->
+          <div class="pt-2">
+            <!-- Ganti # dengan URL GitHub HTML report milikmu -->
+            <a href="https://htmlpreview.github.io/?https://github.com/alvinahardiyanti/Project-Machine-Learning/blob/main/ProjectML-AlvinaHardiyanti.html" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-medium whitespace-nowrap bg-white dark:bg-neutral-950 text-obsidian dark:text-white border border-softBorder dark:border-neutral-700 rounded-lg hover:border-obsidian dark:hover:border-white transition">
+              <i class="fa-brands fa-github"></i>
+              View Full HTML Report
+            </a>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (7 kolom): 2 Gambar Berdampingan -->
+        <div class="lg:col-span-7 bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center flex flex-col justify-between space-y-2">
+              <img src="assets/ml-random forest.png" alt="Random Forest 5-Fold Cross-Validation Summary" class="w-full h-72 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">01. Random Forest &amp; 5-Fold CV</figcaption>
+            </figure>
+
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center flex flex-col justify-between space-y-2">
+              <img src="assets/ml-confusion matrix.png" alt="Confusion Matrix and Class Statistics" class="w-full h-72 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">02. Validation Confusion Matrix</figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL: DETAIL PROYEK 4 (INTERACTIVE EDUCATIONAL GAME - SCRATCH) -->
+  <div id="project-modal-scratch" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs">
+    <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+      
+      <!-- Top Bar -->
+      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-softBorder dark:border-neutral-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-mutedGray">
+            Project 04 &bull; Educational Media &amp; Logic Programming
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-obsidian dark:text-white tracking-tight mt-1">
+            Interactive Educational Mini-Game
+          </h3>
+        </div>
+        <button type="button" onclick="closeProjectModal('scratch')" aria-label="Close modal"
+          class="w-9 h-9 rounded-lg border border-softBorder dark:border-neutral-800 flex items-center justify-center text-neutral-500 hover:text-obsidian dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- KOLOM KIRI (5 kolom): Deskripsi, Tech & Tombol -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Designed as an engaging learning medium using <strong class="text-obsidian dark:text-white font-semibold">Scratch</strong>, this interactive mini-game combines character movement, collision detection, conditional logic, and dynamic scoring to reinforce conceptual understanding through play. Players navigate challenges while answering prompts before reaching the final evaluation screen.
+          </p>
+
+          <!-- Technologies & Concepts -->
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-mutedGray">Tools &amp; Logic</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Scratch</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Block Programming</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Event-Driven Logic</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Game Mechanics</span>
+            </div>
+          </div>
+
+          <!-- Action Button: Link to Scratch Project (Gaya Outline Monokrom Seragam) -->
+          <div class="pt-2">
+            <!-- Ganti # dengan URL proyek Scratch milikmu -->
+            <a href="https://scratch.mit.edu/projects/1225846802/fullscreen/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-medium whitespace-nowrap bg-white dark:bg-neutral-950 text-obsidian dark:text-white border border-softBorder dark:border-neutral-700 rounded-lg hover:border-obsidian dark:hover:border-white transition">
+              <i class="fa-solid fa-play"></i>
+              Play on Scratch
+            </a>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (7 kolom): 2 Gambar Berdampingan (Play & Game Over) -->
+        <div class="lg:col-span-7 bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center flex flex-col justify-between space-y-2">
+              <img src="assets/scratch-play.png" alt="Scratch Gameplay Screen" class="w-full h-56 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">01. Active Gameplay State</figcaption>
+            </figure>
+
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center flex flex-col justify-between space-y-2">
+              <img src="assets/scracth-end.png" alt="Scratch Game Over Screen" class="w-full h-56 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">02. One of the Questions</figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL: DETAIL PROYEK 5 (LPJ & FINANCIAL ACCOUNTABILITY) -->
+  <div id="project-modal-lpj" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs">
+    <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+      
+      <!-- Top Bar -->
+      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-softBorder dark:border-neutral-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-mutedGray">
+            Project 05 &bull; Organizational Finance &amp; Sponsorship Reporting
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-obsidian dark:text-white tracking-tight mt-1">
+            Sponsorship &amp; Financial Accountability Report (LPJ)
+          </h3>
+        </div>
+        <button type="button" onclick="closeProjectModal('lpj')" aria-label="Close modal"
+          class="w-9 h-9 rounded-lg border border-softBorder dark:border-neutral-800 flex items-center justify-center text-neutral-500 hover:text-obsidian dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- KOLOM KIRI (5 kolom): Deskripsi, Skills & Tombol -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Serving as <strong class="text-obsidian dark:text-white font-semibold">Sponsorship Division Coordinator</strong> for the <strong class="text-obsidian dark:text-white font-semibold">P2M (Pengabdian Pada Masyarakat)</strong> program organized by BEM Kema FPMIPA UPI (2024), I managed partnership funding administration and compiled the formal <strong class="text-obsidian dark:text-white font-semibold">Laporan Pertanggungjawaban (LPJ)</strong> covering budget realization, transaction documentation, and final financial reconciliation.
+          </p>
+
+          <!-- Tools & Competencies -->
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-mutedGray">Skills &amp; Tools</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Financial Reporting</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Budget Reconciliation</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Microsoft Excel</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Microsoft Word</span>
+              <span class="px-3 py-1 text-xs font-mono bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-md text-obsidian dark:text-neutral-200">Sponsorship Admin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (7 kolom): 3 Foto Khusus Detail (Role, Dokumentasi, Laporan Keuangan) -->
+        <div class="lg:col-span-7 bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl p-4 space-y-3.5">
+          
+          <!-- Foto 1 & 2 Berdampingan: Role Koor Sponsor & Dokumentasi Kegiatan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center flex flex-col justify-between space-y-2">
+              <img src="assets/lpj-role.png" alt="Committee Structure - Sponsorship Coordinator" class="w-full h-40 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">01. Sponsorship Division Coordinator Role</figcaption>
+            </figure>
+
+            <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center flex flex-col justify-between space-y-2">
+              <img src="assets/lpj-doc.png" alt="Program Documentation" class="w-full h-40 object-contain rounded">
+              <figcaption class="font-mono text-[11px] text-mutedGray">02. Event &amp; Partnership Documentation</figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 3 Lebar Penuh di Bawah: Laporan Keuangan agar angkanya jelas terbaca -->
+          <figure class="bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-lg p-3 text-center space-y-2">
+            <img src="assets/lpj-finance.png" alt="Financial Statement and Reconciliation" class="w-full h-44 object-contain rounded">
+            <figcaption class="font-mono text-[11px] text-mutedGray">03. Financial Statement &amp; Budget Realization</figcaption>
+          </figure>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP LIGHTBOX UNIVERSAL UNTUK SERTIFIKAT -->
+  <div id="cert-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xs">
+    <div class="relative w-full max-w-3xl bg-white dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4">
+      
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between gap-4 pb-3 border-b border-softBorder dark:border-neutral-800">
+        <div>
+          <h3 id="cert-modal-title" class="text-lg sm:text-xl font-bold text-obsidian dark:text-white leading-snug">
+            Certificate Title
+          </h3>
+          <p id="cert-modal-issuer" class="font-mono text-xs text-mutedGray mt-0.5">
+            Issuer &bull; Date
+          </p>
+        </div>
+        <button type="button" onclick="closeCertModal()" aria-label="Close certificate preview"
+          class="w-9 h-9 rounded-lg border border-softBorder dark:border-neutral-800 flex items-center justify-center text-neutral-500 hover:text-obsidian dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Pratinjau Gambar Sertifikat Besar -->
+      <div class="bg-offWhite dark:bg-neutral-950 border border-softBorder dark:border-neutral-800 rounded-xl p-3 flex items-center justify-center">
+        <img id="cert-modal-img" src="" alt="Certificate Preview" class="max-h-[70vh] w-auto object-contain rounded-lg">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. Contact & Footer -->
+  <section id="contact" class="py-20 bg-white dark:bg-neutral-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="font-mono text-xs uppercase tracking-widest text-mutedGray">05 / Next Steps</span>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-obsidian dark:text-white mt-2 mb-4">
+        Let's Connect
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto leading-relaxed mb-8">
+        I am currently open to entry-level opportunities and graduate programs in <strong class="text-obsidian dark:text-white font-medium">IT</strong>, <strong class="text-obsidian dark:text-white font-medium">Finance</strong>, and <strong class="text-obsidian dark:text-white font-medium">Data</strong>. Feel free to reach out directly.
+      </p>
+
+      <!-- Contact Action Bar -->
+      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 p-2 bg-offWhite dark:bg-neutral-900 border border-softBorder dark:border-neutral-800 rounded-2xl mb-10">
+        <div class="flex items-center gap-2.5 px-4 py-2 text-sm font-mono text-obsidian dark:text-white">
+          <i class="fa-regular fa-envelope text-neutral-500"></i>
+          <span id="email-text">alvinahardiyanti32@gmail.com</span>
+        </div>
+        <button type="button" onclick="copyEmail()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-mono font-medium bg-obsidian dark:bg-white text-white dark:text-obsidian rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 transition">
+          <i class="fa-regular fa-copy"></i>
+          Copy
+        </button>
+      </div>
+
+      <!-- Links & Location -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-neutral-600 dark:text-neutral-400">
+        <a href="https://www.linkedin.com/in/alvinahardiyanti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-obsidian dark:hover:text-white transition">
+          <i class="fa-brands fa-linkedin text-base"></i>
+          LinkedIn
+        </a>
+        <span class="text-neutral-300 dark:text-neutral-700">|</span>
+        <a href="https://www.instagram.com/alvinahrdyt?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-obsidian dark:hover:text-white transition">
+          <i class="fa-brands fa-instagram text-sm"></i>
+          Instagram
+        </a>
+        <span class="text-neutral-300 dark:text-neutral-700">|</span>
+        <span class="inline-flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+          <i class="fa-solid fa-location-dot text-sm"></i>
+          Bekasi, Indonesia
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-softBorder dark:border-neutral-800 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <!-- Kiri: Copyright -->
+      <p class="font-mono text-xs text-mutedGray text-center sm:text-left">
+        &copy; 2026 vina's portfolio.
+      </p>
+
+      <!-- Kanan: Tombol Back to Top (Pill Outline Monokrom) -->
+      <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); movePill('home');"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-medium bg-white dark:bg-neutral-950 text-obsidian dark:text-white border border-softBorder dark:border-neutral-700 hover:border-obsidian dark:hover:border-white transition cursor-pointer">
+        Back to Top <i class="fa-solid fa-arrow-up text-[11px]"></i>
+      </button>
+
+    </div>
+  </footer>
+
+  <!-- JavaScript Interactions -->
+  <script>
+    // 1. Floating Pill Navbar Active Indicator (Click & Scroll)
+    let isClickScrolling = false;
+    let scrollTimer = null;
+
+    window.movePill = function (targetId) {
+      isClickScrolling = true;
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        if (link.getAttribute('data-nav') === targetId) {
+          link.setAttribute('data-active', 'true');
+        } else {
+          link.removeAttribute('data-active');
+        }
+      });
+
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        isClickScrolling = false;
+      }, 900);
+    };
+
+    window.addEventListener('scroll', function () {
+      if (isClickScrolling) return;
+      const sections = document.querySelectorAll('section[id]');
+      let currentId = 'home';
+
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+        currentId = 'contact';
+      } else {
+        sections.forEach(function (sec) {
+          if (window.scrollY >= sec.offsetTop - 200) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+      }
+
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        if (link.getAttribute('data-nav') === currentId) {
+          link.setAttribute('data-active', 'true');
+        } else {
+          link.removeAttribute('data-active');
+        }
+      });
+    });
+
+    // 2. Dark / Light Mode Toggle
+    document.querySelectorAll('.theme-toggle-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.querySelectorAll('.icon-sun').forEach(function (i) { i.classList.toggle('hidden', !isDark); });
+        document.querySelectorAll('.icon-moon').forEach(function (i) { i.classList.toggle('hidden', isDark); });
+      });
+    });
+
+    // 3. Mobile Dropdown Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDropdown = document.getElementById('mobile-dropdown');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (mobileBtn && mobileDropdown) {
+      mobileBtn.addEventListener('click', function () {
+        const hidden = mobileDropdown.classList.contains('hidden');
+        mobileDropdown.classList.toggle('hidden', !hidden);
+        if (iconOpen) iconOpen.classList.toggle('hidden', hidden);
+        if (iconClose) iconClose.classList.toggle('hidden', !hidden);
+      });
+    }
+
+    document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (mobileDropdown) mobileDropdown.classList.add('hidden');
+        if (iconOpen) iconOpen.classList.remove('hidden');
+        if (iconClose) iconClose.classList.add('hidden');
+      });
+    });
+
+    // 4. Toast Notification Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // 5. Copy Email to Clipboard
+    function copyEmail() {
+      const emailText = document.getElementById('email-text').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard: ' + emailText);
+      } catch (err) {
+        showToast('Unable to copy automatically. Email: ' + emailText);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 7. Tab Switcher untuk Portfolio (Projects, Certificates, Achievements, Skills)
+    function switchPortfolioTab(tabName) {
+      document.querySelectorAll('.portfolio-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById('panel-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.portfolio-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-obsidian', 'text-white', 'dark:bg-white', 'dark:text-obsidian', 'shadow-sm');
+        btn.classList.add('text-neutral-600', 'dark:text-neutral-400');
+      });
+      const activeBtn = document.getElementById('tab-btn-' + tabName);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-neutral-600', 'dark:text-neutral-400');
+        activeBtn.classList.add('bg-obsidian', 'text-white', 'dark:bg-white', 'dark:text-obsidian', 'shadow-sm');
+      }
+    }
+
+    // 8. Buka & Tutup Pop-Up Detail Proyek
+    function openProjectModal(projectId) {
+      const modal = document.getElementById('project-modal-' + projectId);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeProjectModal(projectId) {
+      const modal = document.getElementById('project-modal-' + projectId);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // 9. Buka & Tutup Lightbox Sertifikat
+    const certModal = document.getElementById('cert-lightbox-modal');
+    function openCertModal(imgSrc, title, issuer) {
+      if (!certModal) return;
+      document.getElementById('cert-modal-img').src = imgSrc;
+      document.getElementById('cert-modal-title').textContent = title;
+      document.getElementById('cert-modal-issuer').textContent = issuer;
+
+      certModal.classList.remove('hidden');
+      certModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      if (!certModal) return;
+      certModal.classList.add('hidden');
+      certModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    if (certModal) {
+      certModal.addEventListener('click', (e) => {
+        if (e.target === certModal) closeCertModal();
+      });
+    }
+
+    // 10. Tutup semua modal saat klik area gelap di luar kotak atau menekan ESC
+    document.addEventListener('click', (e) => {
+      if (e.target.id && e.target.id.startsWith('project-modal-')) {
+        e.target.classList.add('hidden');
+        e.target.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (certModal && !certModal.classList.contains('hidden')) closeCertModal();
+        document.querySelectorAll('[id^="project-modal-"]').forEach(modal => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
